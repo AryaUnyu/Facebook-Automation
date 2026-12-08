@@ -1,0 +1,30 @@
+{
+  "name": "automasi",
+  "version": "1.0.0",
+  "main": "./StartFile/PostingJasa.spec.js",
+  "scripts": {
+    "start": "node ./menu.js",
+    "test": "node ./StartFile/test.spec.js",
+    "inbox": "node ./StartFile/checkInbox.spec.js",
+    "mobil": "node ./StartFile/postingMobil.spec.js",
+    "create": "node ./StartFile/createChromeUser.spec.js",
+    "product": "node ./StartFile/postingProduct.spec.js",
+    "riset": "node ./StartFile/Riset.spec.js",
+    "login": "node ./StartFile/multiLogin.spec.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.14.0"
+  },
+  "dependencies": {
+    "create": "^0.5.5",
+    "playwright-extra": "^4.3.6",
+    "playwright-extra-plugin-stealth": "^0.0.1",
+    "xlsx": "^0.18.5"
+  }
+}
