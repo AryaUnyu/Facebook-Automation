@@ -19,13 +19,15 @@ function pilihFileExcel() {
   `;
 
   try {
-    // Menjalankan perintah PowerShell untuk membuka dialog file
+    // Encode script ke Base64 UTF-16LE agar aman dari konflik tanda kutip di CMD/Bash
+    const encodedScript = Buffer.from(psScript, "utf16le").toString("base64");
     const result = execSync(
-      `powershell -NoProfile -ExecutionPolicy Bypass -Command "${psScript.replace(/\n/g, " ")}"`,
+      `powershell -NoProfile -ExecutionPolicy Bypass -EncodedCommand ${encodedScript}`,
       { encoding: "utf-8" }
     ).trim();
     return result;
   } catch (err) {
+    console.error("Error PowerShell:", err.message);
     return "";
   }
 }
